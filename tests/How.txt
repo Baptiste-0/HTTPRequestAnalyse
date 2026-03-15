@@ -1,0 +1,71 @@
+Client --->> Server  //Request
+
+(1) SP (2) SP (3) CRLF (4) CRLF
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1: method 
+	method: GET/HEAD
+
+2: request-target
+	#request-target: origin-form/absolute-form
+		#origin: absolute-path [ "?" query ] ex:
+			GET /where?q=now HTTP/1.1
+			Host: www.example.org
+		#absolute: url complet ex:
+			GET http://www.example.org/pub/WWW/TheProject.html HTTP/1.1
+
+3: HTTP-version
+	HTTP-version: Host "/" DIGIT "." DIGIT
+
+4:*( field-line CRLF )  // plusieurs possible
+	field-name ":" OWS field-value OWS
+		#field-name
+		#field-value
+
+
+'\0' IMPOSSIBLE => Methode / Path / Version / CRLF / Nom de filed-lines
+
+
+Server --->> Client  //Respond
+
+(1) SP (2) SP (3)
+^^^^^^^^^^^^^^^^^
+
+1: HTTP-version
+	-> HTTP/1.1
+
+2: status-code
+    - 200 success
+    - 400 Bad Request: A renvoyer quand y a une erreur de syntaxe
+	- 403 Forbidden: Raised when a client tries to access a resource it does not have permission to.
+	- 404 Not Found: Raised when a client tries to access a resource that does not exist.
+	- 405 Method Not Allowed: Raised when a method not supported/allowed by the server is used in
+	a request.
+	- 505 HTTP Version Not Supported: Anything other than 1.1 in our case.
+
+3: reason-phrase
+    - 200 -> OK
+    - 400 -> Bad Request
+	- 403 -> Forbidden
+	- 404 -> Not Found
+	- 405 -> Method Not Allowed
+	- 505 -> HTTP Version Not Supported
+
+
+
+
+-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+
+#: No whitespace is allowed in the request-target.
+SP: space
+OWS: optional space
+CRLF: \r\n
+
+
+
+Recup content length
+check log utilité
+inet intop recup ip client
+
+
+concat pour le format date ect
